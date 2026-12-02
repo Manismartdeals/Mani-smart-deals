@@ -3,10 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Mani Smart Deals</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -20,6 +23,10 @@ header {
   color: white;
   text-align: center;
   padding: 25px 10px;
+}
+
+header h1 {
+  margin: 0 0 8px;
 }
 
 nav {
@@ -36,26 +43,45 @@ nav a {
 }
 
 .hero {
+  background: white;
   text-align: center;
   padding: 35px 15px;
-  background: white;
 }
 
-.products-section, #cart {
+.products-section,
+#cart {
   max-width: 1100px;
   margin: auto;
-  padding: 25px 15px;
+  padding: 30px 15px;
 }
 
-h2 { text-align: center; margin-bottom: 25px; }
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.search-box {
+  max-width: 550px;
+  margin: 0 auto 25px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #1e40af;
+  border-radius: 10px;
+  font-size: 16px;
+}
 
 .products {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
   gap: 20px;
 }
 
-.product, .cart-box {
+.product,
+.cart-box {
   background: white;
   padding: 18px;
   border-radius: 12px;
@@ -69,7 +95,9 @@ h2 { text-align: center; margin-bottom: 25px; }
   object-fit: contain;
 }
 
-.product h3 { margin: 12px 0; }
+.product h3 {
+  margin: 12px 0;
+}
 
 .price {
   color: #15803d;
@@ -89,7 +117,12 @@ button {
   font-size: 15px;
 }
 
-.product button, .cart-box button {
+button:hover {
+  background: #15803d;
+}
+
+.product button,
+.cart-box button {
   width: 100%;
 }
 
@@ -97,13 +130,25 @@ button {
   background: #dc2626;
 }
 
+.quantity-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 10px;
+}
+
+.quantity-controls button {
+  width: 38px;
+}
+
 .cart-item {
   border-bottom: 1px solid #ddd;
-  padding: 12px 0;
+  padding: 15px 0;
 }
 
 #total {
-  font-size: 22px;
+  font-size: 23px;
   font-weight: bold;
   color: #15803d;
   margin: 20px;
@@ -113,8 +158,18 @@ footer {
   background: #172554;
   color: white;
   text-align: center;
-  padding: 20px;
+  padding: 22px;
   margin-top: 30px;
+}
+
+@media (max-width: 500px) {
+  header h1 {
+    font-size: 25px;
+  }
+
+  nav a {
+    margin: 5px;
+  }
 }
 </style>
 </head>
@@ -130,6 +185,7 @@ footer {
   <a href="#home">Home</a>
   <a href="#products">Products</a>
   <a href="#cart">Cart 🛒 (<span id="cartCount">0</span>)</a>
+  <a href="#contact">Contact</a>
 </nav>
 
 <section class="hero" id="home">
@@ -138,7 +194,17 @@ footer {
 </section>
 
 <section class="products-section" id="products">
+
   <h2>Our Products</h2>
+
+  <div class="search-box">
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="🔍 Search products..."
+      oninput="searchProducts()"
+    >
+  </div>
 
   <div class="products">
 
@@ -179,6 +245,9 @@ footer {
     </div>
 
   </div>
+  <p id="noResults" style="display:none;text-align:center;">
+    No products found.
+  </p>
 </section>
 
 <section id="cart">
@@ -186,6 +255,7 @@ footer {
 
   <div class="cart-box">
     <div id="cartItems">Your cart is empty.</div>
+
     <p id="total">Total: ₹0</p>
 
     <button onclick="checkout()">
@@ -194,16 +264,18 @@ footer {
   </div>
 </section>
 
-<footer>
+<footer id="contact">
   <h3>Mani Smart Deals</h3>
   <p>Thank you for shopping with us!</p>
   <p>© 2026 Mani Smart Deals</p>
 </footer>
 
 <script>
+
 let cart = [];
 
 function addToCart(name, price) {
+
   const existing = cart.find(item => item.name === name);
 
   if (existing) {
@@ -220,12 +292,30 @@ function addToCart(name, price) {
   alert(name + " added to cart!");
 }
 
+function changeQuantity(name, amount) {
+
+  const item = cart.find(item => item.name === name);
+
+  if (!item) return;
+
+  item.quantity += amount;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(product => product.name !== name);
+  }
+
+  renderCart();
+}
+
 function removeItem(name) {
+
   cart = cart.filter(item => item.name !== name);
+
   renderCart();
 }
 
 function renderCart() {
+
   const cartItems = document.getElementById("cartItems");
   const cartCount = document.getElementById("cartCount");
   const totalElement = document.getElementById("total");
@@ -240,6 +330,7 @@ function renderCart() {
   }
 
   cart.forEach(item => {
+
     total += item.price * item.quantity;
     count += item.quantity;
 
@@ -247,16 +338,33 @@ function renderCart() {
     div.className = "cart-item";
 
     const title = document.createElement("p");
-    title.textContent = item.name + " × " + item.quantity +
-      " = ₹" + (item.price * item.quantity);
 
-    const removeButton = document.createElement("button");
-    removeButton.className = "remove";
-    removeButton.textContent = "Remove";
-    removeButton.onclick = () => removeItem(item.name);
+    title.textContent =
+      item.name + " = ₹" +
+      (item.price * item.quantity);
 
-    div.appendChild(title);
-    div.appendChild(removeButton);
+    const controls = document.createElement("div");
+    controls.className = "quantity-controls";
+
+    const minus = document.createElement("button");
+    minus.textContent = "-";
+    minus.onclick = () => changeQuantity(item.name, -1);
+
+    const quantity = document.createElement("span");
+    quantity.textContent = item.quantity;
+
+    const plus = document.createElement("button");
+    plus.textContent = "+";
+    plus.onclick = () => changeQuantity(item.name, 1);
+
+    controls.append(minus, quantity, plus);
+
+    const remove = document.createElement("button");
+    remove.className = "remove";
+    remove.textContent = "Remove";
+    remove.onclick = () => removeItem(item.name);
+
+    div.append(title, controls, remove);
     cartItems.appendChild(div);
   });
 
@@ -264,19 +372,49 @@ function renderCart() {
   totalElement.textContent = "Total: ₹" + total;
 }
 
+function searchProducts() {
+
+  const input = document
+    .getElementById("searchInput")
+    .value.toLowerCase();
+
+  const products = document.querySelectorAll(".product");
+
+  let visibleCount = 0;
+
+  products.forEach(product => {
+
+    const name = product
+      .querySelector("h3")
+      .textContent.toLowerCase();
+
+    const match = name.includes(input);
+
+    product.style.display = match ? "" : "none";
+
+    if (match) visibleCount++;
+  });
+
+  document.getElementById("noResults").style.display =
+    visibleCount === 0 ? "block" : "none";
+}
+
 function checkout() {
+
   if (cart.length === 0) {
     alert("Your cart is empty!");
     return;
   }
 
   const customer = prompt("Enter your name:");
+
   if (!customer || !customer.trim()) return;
 
   const address = prompt("Enter your delivery address:");
+
   if (!address || !address.trim()) return;
 
-  // Replace with your own WhatsApp number
+  // Enter your own WhatsApp number here
   const whatsappNumber = "919108264704";
 
   let message = "Hello Mani Smart Deals!\n\n";
@@ -288,20 +426,25 @@ function checkout() {
   let total = 0;
 
   cart.forEach(item => {
-    message += item.name + " x " + item.quantity +
-      " = Rs. " + (item.price * item.quantity) + "\n";
+
+    message += item.name + " x " +
+      item.quantity + " = Rs. " +
+      (item.price * item.quantity) + "\n";
+
     total += item.price * item.quantity;
   });
 
   message += "\nTotal: Rs. " + total;
 
-  const url = "https://wa.me/" + whatsappNumber +
+  const url =
+    "https://wa.me/" + whatsappNumber +
     "?text=" + encodeURIComponent(message);
 
   window.location.href = url;
 }
 
 renderCart();
+
 </script>
 
 </body>
