@@ -127,11 +127,28 @@
 
 <script>
   function order(product, price) {
-    alert(
-      "Thank you for choosing " + product +
-      "! Price: ₹" + price +
-      ". Contact us for ordering."
-    );
+  const customerName = prompt("Enter your name:");
+  if (!customerName) return;
+
+  const address = prompt("Enter your delivery address:");
+  if (!address) return;
+
+  const message =
+    "Hello Mani Smart Deals!\n\n" +
+    "New Order Request\n" +
+    "Product: " + product + "\n" +
+    "Price: ₹" + price + "\n" +
+    "Customer: " + customerName + "\n" +
+    "Delivery Address: " + address;
+
+  const whatsappNumber = "919108264704";
+
+  const url =
+    "https://wa.me/" + whatsappNumber +
+    "?text=" + encodeURIComponent(message);
+
+  window.open(url, "_blank");
+}
   }
 </script>
 
