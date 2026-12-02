@@ -1,146 +1,236 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mani Smart Deals</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<title>Mani Smart Deals</title>
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f4f5f7;
-      color: #222;
-    }
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    header {
-      background: #172554;
-      color: white;
-      text-align: center;
-      padding: 25px 10px;
-    }
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f6fa;
+  color: #222;
+}
 
-    header h1 {
-      margin: 0 0 8px;
-    }
+header {
+  background: #172554;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+}
 
-    .intro {
-      text-align: center;
-      padding: 20px;
-    }
+header h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
 
-    .products {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-      padding: 20px;
-      max-width: 1000px;
-      margin: auto;
-    }
+header p {
+  color: #dbeafe;
+}
 
-    .product {
-      background: white;
-      padding: 20px;
-      border-radius: 12px;
-      text-align: center;
-      box-shadow: 0 2px 8px #00000015;
-    }
+nav {
+  background: #1e40af;
+  padding: 12px;
+  text-align: center;
+}
 
-    .product .emoji {
-      font-size: 55px;
-    }
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 12px;
+  font-weight: bold;
+}
 
-    .price {
-      font-size: 20px;
-      font-weight: bold;
-      color: #15803d;
-    }
+.hero {
+  text-align: center;
+  padding: 40px 15px;
+  background: white;
+}
 
-    button {
-      background: #16a34a;
-      color: white;
-      border: 0;
-      padding: 12px 20px;
-      border-radius: 7px;
-      cursor: pointer;
-      font-size: 16px;
-    }
+.hero h2 {
+  font-size: 27px;
+  margin-bottom: 12px;
+}
 
-    button:hover {
-      background: #15803d;
-    }
+.hero p {
+  color: #555;
+}
 
-    footer {
-      background: #172554;
-      color: white;
-      text-align: center;
-      padding: 18px;
-      margin-top: 25px;
-    }
-  </style>
+.products-section {
+  padding: 30px 15px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.products-section h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.product {
+  background: white;
+  padding: 15px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #00000012;
+}
+
+.product img {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.product h3 {
+  margin: 12px 0;
+}
+
+.price {
+  color: #15803d;
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+button {
+  background: #16a34a;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 7px;
+  font-size: 16px;
+  cursor: pointer;
+  width: 100%;
+}
+
+button:hover {
+  background: #15803d;
+}
+
+footer {
+  background: #172554;
+  color: white;
+  text-align: center;
+  padding: 22px;
+  margin-top: 30px;
+}
+
+@media (max-width: 500px) {
+  header h1 {
+    font-size: 24px;
+  }
+
+  .hero h2 {
+    font-size: 22px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h1>Mani Smart Deals</h1>
-    <p>Smart Shopping | Best Deals</p>
-  </header>
+<header>
+  <h1>Mani Smart Deals</h1>
+  <p>Smart Shopping | Best Deals</p>
+</header>
 
-  <section class="intro">
-    <h2>Welcome to Mani Smart Deals!</h2>
-    <p>Choose your favourite product and order with us.</p>
-  </section>
+<nav>
+  <a href="#home">Home</a>
+  <a href="#products">Products</a>
+  <a href="#contact">Contact</a>
+</nav>
 
-  <section class="products">
+<section class="hero" id="home">
+  <h2>Welcome to Mani Smart Deals!</h2>
+  <p>Discover amazing products at affordable prices.</p>
+</section>
+
+<section class="products-section" id="products">
+
+  <h2>Our Products</h2>
+
+  <div class="products">
 
     <div class="product">
-      <div class="emoji">⌚</div>
+      <img src="watch.jpeg" alt="Stylish Watch">
       <h3>Stylish Watch</h3>
       <p class="price">₹499</p>
-      <button onclick="order('Stylish Watch', 499)">Order Now</button>
+      <button onclick="order('Stylish Watch',499)">
+        Order Now
+      </button>
     </div>
 
     <div class="product">
-      <div class="emoji">🎧</div>
+      <img src="earbuds.jpeg" alt="Wireless Earbuds">
       <h3>Wireless Earbuds</h3>
       <p class="price">₹799</p>
-      <button onclick="order('Wireless Earbuds', 799)">Order Now</button>
+      <button onclick="order('Wireless Earbuds',799)">
+        Order Now
+      </button>
     </div>
 
     <div class="product">
-      <div class="emoji">🕶️</div>
+      <img src="sunglasses.jpeg" alt="Fashion Sunglasses">
       <h3>Fashion Sunglasses</h3>
       <p class="price">₹299</p>
-      <button onclick="order('Fashion Sunglasses', 299)">Order Now</button>
+      <button onclick="order('Fashion Sunglasses',299)">
+        Order Now
+      </button>
     </div>
 
     <div class="product">
-      <div class="emoji">🏠</div>
+      <img src="organizer.jpeg" alt="Home Organizer">
       <h3>Home Organizer</h3>
       <p class="price">₹399</p>
-      <button onclick="order('Home Organizer', 399)">Order Now</button>
+      <button onclick="order('Home Organizer',399)">
+        Order Now
+      </button>
     </div>
 
-  </section>
+  </div>
+</section>
 
-  <footer>
-    <p>© 2026 Mani Smart Deals</p>
-  </footer>
+<footer id="contact">
+  <h3>Mani Smart Deals</h3>
+  <p>Thank you for shopping with us!</p>
+  <p>© 2026 Mani Smart Deals</p>
+</footer>
 
-  <script>
-    function order(product, price) {
+<script>
+
+function order(product, price) {
+
   const customerName = prompt("Enter your name:");
-  if (!customerName || !customerName.trim()) return;
+
+  if (!customerName || !customerName.trim()) {
+    alert("Please enter your name.");
+    return;
+  }
 
   const address = prompt("Enter your delivery address:");
-  if (!address || !address.trim()) return;
 
-  const whatsappNumber = "919108260704";
+  if (!address || !address.trim()) {
+    alert("Please enter your delivery address.");
+    return;
+  }
+
+  // Keep your own WhatsApp number here
+  const whatsappNumber = "919108264704";
 
   const message =
     "Hello Mani Smart Deals!\n\n" +
@@ -155,9 +245,10 @@
     "?text=" + encodeURIComponent(message);
 
   window.location.href = whatsappURL;
+
 }
-    
-  </script>
+
+</script>
 
 </body>
 </html>
