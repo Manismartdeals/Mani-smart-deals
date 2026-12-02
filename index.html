@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Mani Smart Deals</title>
 
 <style>
@@ -32,8 +33,8 @@ header h1 {
 
 .hero {
   text-align: center;
-  padding: 30px 15px;
   background: white;
+  padding: 35px 15px;
 }
 
 .hero h2 {
@@ -68,10 +69,10 @@ header h1 {
 }
 
 .categories button {
-  padding: 10px 16px;
+  padding: 10px 18px;
   border: none;
-  background: #e5e7eb;
   border-radius: 20px;
+  background: #e5e7eb;
   cursor: pointer;
 }
 
@@ -97,7 +98,7 @@ header h1 {
   box-shadow: 0 3px 12px #00000012;
 }
 
-.product .emoji {
+.emoji {
   font-size: 65px;
   margin-bottom: 15px;
 }
@@ -108,7 +109,7 @@ header h1 {
 
 .price {
   color: #16a34a;
-  font-size: 21px;
+  font-size: 22px;
   font-weight: bold;
   margin: 12px;
 }
@@ -116,11 +117,11 @@ header h1 {
 .order-btn {
   background: #16a34a;
   color: white;
-  padding: 12px 25px;
+  padding: 12px 20px;
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .order-btn:hover {
@@ -128,9 +129,84 @@ header h1 {
 }
 
 #noResults {
-  text-align: center;
   display: none;
-  padding: 30px;
+  text-align: center;
+  padding: 25px;
+}
+
+.cart-section {
+  max-width: 800px;
+  margin: 25px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #00000012;
+}
+
+.cart-section h2 {
+  margin-bottom: 15px;
+}
+
+.cart-item {
+  background: #f4f6fa;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 10px;
+}
+
+.cart-item h3 {
+  margin-bottom: 10px;
+}
+
+.cart-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.cart-actions button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.quantity-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.remove-btn {
+  background: #dc2626;
+  color: white;
+}
+
+.total {
+  font-size: 24px;
+  font-weight: bold;
+  color: #16a34a;
+  margin: 20px 0;
+}
+
+.checkout-btn {
+  width: 100%;
+  padding: 15px;
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.checkout-btn:hover {
+  background: #15803d;
+}
+
+.empty {
+  color: #777;
+  padding: 15px 0;
 }
 
 footer {
@@ -139,6 +215,26 @@ footer {
   background: #111827;
   color: white;
   margin-top: 30px;
+}
+
+@media(max-width: 500px) {
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .product {
+    padding: 18px 8px;
+  }
+
+  .emoji {
+    font-size: 45px;
+  }
+
+  .product h3 {
+    font-size: 15px;
+  }
 }
 </style>
 </head>
@@ -151,7 +247,7 @@ footer {
 </header>
 
 <section class="hero">
-  <h2>Welcome to Mani Smart Deals</h2>
+  <h2>Welcome to Mani Smart Deals ❤️</h2>
   <p>Discover amazing products at affordable prices!</p>
 </section>
 
@@ -164,10 +260,10 @@ footer {
 </div>
 
 <div class="categories">
-  <button class="active" onclick="filterCategory('All', this)">All</button>
-  <button onclick="filterCategory('Fashion', this)">Fashion</button>
-  <button onclick="filterCategory('Electronics', this)">Electronics</button>
-  <button onclick="filterCategory('Home', this)">Home</button>
+  <button class="active" onclick="filterCategory('All',this)">All</button>
+  <button onclick="filterCategory('Fashion',this)">Fashion</button>
+  <button onclick="filterCategory('Electronics',this)">Electronics</button>
+  <button onclick="filterCategory('Home',this)">Home</button>
 </div>
 
 <section class="products" id="productList">
@@ -177,8 +273,9 @@ footer {
     <h3>Stylish Watch</h3>
     <p>Premium stylish watch</p>
     <div class="price">₹499</div>
-    <button class="order-btn" onclick="order('Stylish Watch',499)">
-      Order Now
+    <button class="order-btn"
+      onclick="addToCart('Stylish Watch',499)">
+      Add to Cart 🛒
     </button>
   </div>
 
@@ -187,8 +284,9 @@ footer {
     <h3>Wireless Earbuds</h3>
     <p>Enjoy quality sound</p>
     <div class="price">₹799</div>
-    <button class="order-btn" onclick="order('Wireless Earbuds',799)">
-      Order Now
+    <button class="order-btn"
+      onclick="addToCart('Wireless Earbuds',799)">
+      Add to Cart 🛒
     </button>
   </div>
 
@@ -197,8 +295,9 @@ footer {
     <h3>Fashion Sunglasses</h3>
     <p>Trendy sunglasses</p>
     <div class="price">₹299</div>
-    <button class="order-btn" onclick="order('Fashion Sunglasses',299)">
-      Order Now
+    <button class="order-btn"
+      onclick="addToCart('Fashion Sunglasses',299)">
+      Add to Cart 🛒
     </button>
   </div>
 
@@ -207,8 +306,9 @@ footer {
     <h3>Home Organizer</h3>
     <p>Keep your home organized</p>
     <div class="price">₹399</div>
-    <button class="order-btn" onclick="order('Home Organizer',399)">
-      Order Now
+    <button class="order-btn"
+      onclick="addToCart('Home Organizer',399)">
+      Add to Cart 🛒
     </button>
   </div>
 
@@ -219,6 +319,26 @@ footer {
   <p>Try another product name.</p>
 </div>
 
+<section class="cart-section">
+
+  <h2>🛒 My Shopping Cart</h2>
+
+  <p>Cart Items: <strong id="cartCount">0</strong></p>
+
+  <div id="cartItems">
+    <p class="empty">Your cart is empty!</p>
+  </div>
+
+  <div class="total">
+    Total: ₹<span id="cartTotal">0</span>
+  </div>
+
+  <button class="checkout-btn" onclick="checkout()">
+    Checkout on WhatsApp
+  </button>
+
+</section>
+
 <footer>
   <p>© 2026 Mani Smart Deals</p>
   <p>Thank you for visiting ❤️</p>
@@ -227,16 +347,18 @@ footer {
 <script>
 
 // SEARCH FUNCTION
+
 const searchInput = document.getElementById("searchInput");
 
-searchInput.addEventListener("input", function() {
-  showProducts();
-});
-
-// CATEGORY FILTER
 let selectedCategory = "All";
 
+searchInput.addEventListener("input", showProducts);
+
+
+// CATEGORY FILTER
+
 function filterCategory(category, button) {
+
   selectedCategory = category;
 
   document.querySelectorAll(".categories button")
@@ -247,66 +369,237 @@ function filterCategory(category, button) {
   showProducts();
 }
 
-// DISPLAY PRODUCTS
+
+// PRODUCT SEARCH
+
 function showProducts() {
+
   const searchText = searchInput.value.toLowerCase();
+
   const products = document.querySelectorAll(".product");
 
   let visibleCount = 0;
 
   products.forEach(product => {
-    const name = product.querySelector("h3").innerText.toLowerCase();
+
+    const name = product.querySelector("h3")
+      .innerText.toLowerCase();
+
     const category = product.dataset.category;
 
     const matchesSearch = name.includes(searchText);
+
     const matchesCategory =
       selectedCategory === "All" ||
       category === selectedCategory;
 
     if (matchesSearch && matchesCategory) {
+
       product.style.display = "block";
       visibleCount++;
+
     } else {
+
       product.style.display = "none";
+
     }
+
   });
 
   document.getElementById("noResults").style.display =
     visibleCount === 0 ? "block" : "none";
 }
 
-// WHATSAPP ORDER FUNCTION
-function order(product, price) {
+
+// SHOPPING CART
+
+let cart = [];
+
+function addToCart(name, price) {
+
+  const existingItem = cart.find(item => item.name === name);
+
+  if (existingItem) {
+
+    existingItem.quantity++;
+
+  } else {
+
+    cart.push({
+      name: name,
+      price: price,
+      quantity: 1
+    });
+
+  }
+
+  updateCart();
+
+  alert(name + " added to cart!");
+
+}
+
+
+// UPDATE CART
+
+function updateCart() {
+
+  const cartItems = document.getElementById("cartItems");
+
+  cartItems.innerHTML = "";
+
+  let total = 0;
+  let count = 0;
+
+  if (cart.length === 0) {
+
+    cartItems.innerHTML =
+      '<p class="empty">Your cart is empty!</p>';
+
+  }
+
+  cart.forEach((item, index) => {
+
+    total += item.price * item.quantity;
+
+    count += item.quantity;
+
+    cartItems.innerHTML += `
+
+      <div class="cart-item">
+
+        <h3>${item.name}</h3>
+
+        <p>Price: ₹${item.price}</p>
+
+        <p>Quantity: ${item.quantity}</p>
+
+        <p>Subtotal: ₹${item.price * item.quantity}</p>
+
+        <div class="cart-actions">
+
+          <button class="quantity-btn"
+            onclick="changeQuantity(${index},-1)">
+            ➖
+          </button>
+
+          <button class="quantity-btn"
+            onclick="changeQuantity(${index},1)">
+            ➕
+          </button>
+
+          <button class="remove-btn"
+            onclick="removeItem(${index})">
+            Remove ❌
+          </button>
+
+        </div>
+
+      </div>
+
+    `;
+
+  });
+
+  document.getElementById("cartCount").innerText = count;
+
+  document.getElementById("cartTotal").innerText = total;
+
+}
+
+
+// CHANGE QUANTITY
+
+function changeQuantity(index, amount) {
+
+  cart[index].quantity += amount;
+
+  if (cart[index].quantity <= 0) {
+
+    cart.splice(index, 1);
+
+  }
+
+  updateCart();
+
+}
+
+
+// REMOVE PRODUCT
+
+function removeItem(index) {
+
+  cart.splice(index, 1);
+
+  updateCart();
+
+}
+
+
+// WHATSAPP CHECKOUT
+
+function checkout() {
+
+  if (cart.length === 0) {
+
+    alert("Your cart is empty!");
+
+    return;
+
+  }
 
   const customerName = prompt("Enter your name:");
 
   if (!customerName || !customerName.trim()) {
+
     alert("Please enter your name!");
+
     return;
+
   }
 
   const address = prompt("Enter your delivery address:");
 
   if (!address || !address.trim()) {
+
     alert("Please enter your address!");
+
     return;
+
   }
 
-  const whatsappNumber = "919108264704";
+  let message = "Hello Mani Smart Deals!\n\n";
 
-  const message =
-    "Hello Mani Smart Deals!\n\n" +
-    "I want to order:\n" +
-    "Product: " + product + "\n" +
-    "Price: ₹" + price + "\n" +
-    "Name: " + customerName + "\n" +
-    "Address: " + address;
+  message += "My Order Details:\n\n";
+
+  let total = 0;
+
+  cart.forEach(item => {
+
+    const subtotal = item.price * item.quantity;
+
+    message += item.name +
+      " x " + item.quantity +
+      " = ₹" + subtotal + "\n";
+
+    total += subtotal;
+
+  });
+
+  message += "\nTotal Amount: ₹" + total;
+
+  message += "\nCustomer Name: " + customerName.trim();
+
+  message += "\nDelivery Address: " + address.trim();
+
+  const whatsappNumber = "919108264704";
 
   const whatsappURL =
     "https://wa.me/" + whatsappNumber +
     "?text=" + encodeURIComponent(message);
 
   window.open(whatsappURL, "_blank");
+
 }
 
 </script>
